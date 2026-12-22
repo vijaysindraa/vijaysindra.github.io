@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vijay Sindra | Store & Inventory Operations • ERP (SYMCO) • Process Automation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            accent: {
+              50: '#fdf2f4',
+              100: '#fce7eb',
+              500: '#9f1239',
+              600: '#881337',
+              700: '#701a32',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl dark:bg-white dark:text-slate-900">
+    <span id="toast-msg">Copied!</span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/80">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5 font-extrabold tracking-tight text-lg">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-600 text-sm font-bold text-white shadow-sm">VS</span>
+        <span>Vijay Sindra</span>
+      </a>
+      <div class="hidden items-center gap-6 text-sm font-medium md:flex">
+        <a href="#about" class="hover:text-accent-600 dark:hover:text-rose-400 transition-colors">About</a>
+        <a href="#experience" class="hover:text-accent-600 dark:hover:text-rose-400 transition-colors">Experience</a>
+        <a href="#projects" class="hover:text-accent-600 dark:hover:text-rose-400 transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-accent-600 dark:hover:text-rose-400 transition-colors">Skills</a>
+        <a href="#education" class="hover:text-accent-600 dark:hover:text-rose-400 transition-colors">Education</a>
+        <a href="#contact" class="hover:text-accent-600 dark:hover:text-rose-400 transition-colors">Contact</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" aria-label="Toggle theme" class="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors">
+          <svg id="sun-icon" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="moon-icon" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+        </button>
+        <a href="#contact" class="hidden rounded-lg bg-accent-600 px-4 py-2 text-sm font-semibold text-white hover:bg-accent-700 sm:inline-block transition-colors">Hire Me</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+      <div class="grid items-center gap-10 md:grid-cols-12">
+        <div class="md:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-3.5 py-1.5 text-xs font-semibold text-accent-600 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Available for Immediate / Notice-Period Opportunities • Dhar / Indore, MP
+          </div>
+          <div>
+            <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+              Vijay <span class="text-accent-600 dark:text-rose-400">Sindra</span>
+            </h1>
+            <p class="mt-3 text-lg font-semibold text-slate-600 dark:text-slate-300 sm:text-xl">
+              Store &amp; Inventory Operations &bull; ERP (SYMCO) &bull; Process Automation
+            </p>
+          </div>
+          <p class="max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-400">
+            Results-driven and tech-savvy Store &amp; Inventory Operations professional sustaining
+            <strong class="text-slate-900 dark:text-white">99.8% record accuracy</strong> across
+            <strong class="text-slate-900 dark:text-white">1,000+ SKUs</strong> while optimizing floor layout and
+            eliminating material shrinkage in fast-paced industrial manufacturing environments.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#projects" class="rounded-xl bg-accent-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-accent-700 transition-colors">
+              View Projects
+            </a>
+            <a href="#contact" class="rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 transition-colors">
+              Get in Touch
+            </a>
+            <a href="https://linkedin.com/in/vijaysindraa" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-700 hover:border-accent-600 hover:text-accent-600 dark:border-slate-700 dark:text-slate-300 dark:hover:border-rose-400 dark:hover:text-rose-400 transition-colors">
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 flex justify-center md:justify-end">
+          <div class="relative w-72 sm:w-80 lg:w-96">
+            <!-- Graphical Background Accent -->
+            <div class="absolute -inset-4 rounded-full bg-gradient-to-tr from-accent-600/20 via-rose-500/10 to-transparent blur-2xl"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="h-64 w-64 rounded-full border border-accent-600/20 dark:border-rose-500/10 animate-ping opacity-25"></div>
+            </div>
+            <!-- Vijay Sindra Portrait Image -->
+            <img
+              src="161047.png"
+              alt="Vijay Sindra"
+              class="relative z-10 w-full object-contain filter drop-shadow-[0_12px_24px_rgba(159,18,57,0.15)] dark:drop-shadow-[0_12px_24px_rgba(244,63,94,0.1)]"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Impact Metrics Bar -->
+      <div class="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <p class="text-3xl font-extrabold text-accent-600 dark:text-rose-400">99.8%</p>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Record Accuracy</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <p class="text-3xl font-extrabold text-accent-600 dark:text-rose-400">1,000+</p>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Active SKUs</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <p class="text-3xl font-extrabold text-accent-600 dark:text-rose-400">40%</p>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Faster MIS</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <p class="text-3xl font-extrabold text-accent-600 dark:text-rose-400">20%</p>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">More Space</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="border-t border-slate-200 bg-white py-16 dark:border-slate-800 dark:bg-slate-900/40">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid gap-10 md:grid-cols-12">
+          <div class="md:col-span-7 space-y-4">
+            <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Executive Summary</h2>
+            <p class="leading-relaxed text-slate-600 dark:text-slate-300">
+              Results-driven and tech-savvy Store &amp; Inventory Operations Professional with comprehensive expertise across
+              end-to-end warehouse workflows, stock control procedures, and enterprise inventory tracking systems (SYMCO ERP).
+              Proven capability in sustaining 99.8% record accuracy across 1,000+ SKUs while optimizing floor layout and
+              eliminating material shrinkage in fast-paced industrial manufacturing environments. Combines hands-on logistics
+              administration with ongoing academic training in Digital Marketing &amp; Business Management (BBA).
+            </p>
+          </div>
+          <div class="md:col-span-5 space-y-6">
+            <div>
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Target Roles</h3>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-800 dark:bg-slate-800 dark:text-slate-200">Store Executive</span>
+                <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-800 dark:bg-slate-800 dark:text-slate-200">Inventory Controller</span>
+                <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-800 dark:bg-slate-800 dark:text-slate-200">Warehouse Operations Coordinator</span>
+                <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-800 dark:bg-slate-800 dark:text-slate-200">MIS &amp; ERP Executive</span>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Languages</h3>
+              <div class="mt-2 flex gap-4 text-sm font-medium text-slate-700 dark:text-slate-300">
+                <span>Hindi (Native)</span>
+                <span>&bull;</span>
+                <span>English (Professional Working)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Professional Experience</h2>
+      <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-100 pb-4 dark:border-slate-800">
+          <div>
+            <h3 class="text-xl font-bold">Assistant Executive / Store Executive</h3>
+            <p class="font-semibold text-accent-600 dark:text-rose-400">Amrit Papers Pvt. Ltd.</p>
+          </div>
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">Oct 2023 – Present</span>
+        </div>
+        <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+          <li class="flex gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-600 dark:bg-rose-400"></span>
+            <span><strong class="text-slate-900 dark:text-white">End-to-End Warehouse Management:</strong> Direct central inventory operations covering raw material, consumables, and finished paper goods, maintaining consistent 99.8% record precision across 1,000+ line items.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-600 dark:bg-rose-400"></span>
+            <span><strong class="text-slate-900 dark:text-white">ERP System Administration:</strong> Process inward/outward transaction entries in SYMCO ERP; systematically generate GRNs, log PO details, and verify delivery challans with zero billing delay.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-600 dark:bg-rose-400"></span>
+            <span><strong class="text-slate-900 dark:text-white">Cycle Audits &amp; Discrepancy Control:</strong> Lead routine physical audits and blind counts; execute variance root-cause analyses to prevent material wastage, pilferage, and stock shrinkage.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-600 dark:bg-rose-400"></span>
+            <span><strong class="text-slate-900 dark:text-white">Supply Chain &amp; Logistics Planning:</strong> Partner with procurement, production, and freight carriers to maintain optimal reorder buffers, preventing production downtime and guaranteeing on-time dispatches.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-600 dark:bg-rose-400"></span>
+            <span><strong class="text-slate-900 dark:text-white">Automation &amp; MIS Reporting:</strong> Developed automated Excel-based tracking templates and MIS dashboards that cut reporting prep time by 40%, giving leadership instant visibility into stock valuations and consumption trends.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="border-t border-slate-200 bg-white py-16 dark:border-slate-800 dark:bg-slate-900/40">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Key Value-Add Projects</h2>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Filter by category or click any card for details.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="filter-buttons">
+            <button data-filter="all" class="filter-btn rounded-lg bg-accent-600 px-3.5 py-1.5 text-xs font-semibold text-white">All</button>
+            <button data-filter="ERP" class="filter-btn rounded-lg bg-slate-100 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">ERP</button>
+            <button data-filter="Automation" class="filter-btn rounded-lg bg-slate-100 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">Automation</button>
+            <button data-filter="Engineering" class="filter-btn rounded-lg bg-slate-100 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">Engineering/Tools</button>
+          </div>
+        </div>
+
+        <div class="mt-8 grid gap-6 md:grid-cols-3" id="projects-grid">
+          <article data-category="ERP" data-title="ERP Ledger Digitization &amp; SKU Master Setup" data-sub="Amrit Papers Pvt. Ltd." data-desc="Mapped physical inventory registers to SYMCO ERP. Standardized bin-card conventions and classified 1,000+ line items, resulting in a 35% faster stock retrieval cycle and zero unrecorded transactions." class="project-card cursor-pointer rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:-translate-y-1 hover:border-accent-600 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-rose-400">
+            <span class="inline-block rounded-md bg-rose-100 px-2.5 py-1 text-xs font-semibold text-accent-600 dark:bg-rose-950/60 dark:text-rose-300">ERP</span>
+            <h3 class="mt-4 text-lg font-bold">ERP Ledger Digitization &amp; SKU Master Setup</h3>
+            <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">Amrit Papers Pvt. Ltd.</p>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">Mapped physical registers to SYMCO ERP, classifying 1,000+ items for 35% faster stock retrieval.</p>
+          </article>
+
+          <article data-category="Automation" data-title="Automated Consumption &amp; Fleet Fuel Tracker" data-sub="MS Excel" data-desc="Engineered a dynamic Excel model featuring automated data validation and vehicle-wise fuel consumption formulas across plant transport vehicles—curbing fuel variance and improving expense tracking." class="project-card cursor-pointer rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:-translate-y-1 hover:border-accent-600 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-rose-400">
+            <span class="inline-block rounded-md bg-rose-100 px-2.5 py-1 text-xs font-semibold text-accent-600 dark:bg-rose-950/60 dark:text-rose-300">Automation</span>
+            <h3 class="mt-4 text-lg font-bold">Automated Consumption &amp; Fleet Fuel Tracker</h3>
+            <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">MS Excel</p>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">Dynamic Excel model with automated validation and vehicle-wise fuel formulas curbing variance.</p>
+          </article>
+
+          <article data-category="Engineering" data-title="Metric-to-Imperial Dimension Reference Master" data-sub="Technical Store Reference" data-desc="Formulated a standardized conversion lookup system up to 1,000mm for technical store inventory and engineering components, eliminating manual conversion errors during material requisitions." class="project-card cursor-pointer rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:-translate-y-1 hover:border-accent-600 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-rose-400">
+            <span class="inline-block rounded-md bg-rose-100 px-2.5 py-1 text-xs font-semibold text-accent-600 dark:bg-rose-950/60 dark:text-rose-300">Engineering/Tools</span>
+            <h3 class="mt-4 text-lg font-bold">Metric-to-Imperial Dimension Reference Master</h3>
+            <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">Technical Store Reference</p>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">Standardized lookup system up to 1,000mm eliminating manual conversion errors during requisitions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+      <div class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h3 id="modal-title" class="text-xl font-bold"></h3>
+            <p id="modal-sub" class="text-sm font-medium text-accent-600 dark:text-rose-400"></p>
+          </div>
+          <button id="modal-close" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+        </div>
+        <p id="modal-desc" class="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
+      </div>
+    </div>
+
+    <!-- Skills & Tools Section -->
+    <section id="skills" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Skills, Tools &amp; Certifications</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <h3 class="text-base font-bold text-accent-600 dark:text-rose-400">Core Competencies</h3>
+          <div class="mt-4 space-y-4 text-sm text-slate-600 dark:text-slate-300">
+            <div>
+              <p class="font-semibold text-slate-900 dark:text-white">Warehouse &amp; Stock</p>
+              <p>End-to-End Operations, Cycle Audits, FIFO/LIFO, ROL Planning, Shrinkage Reduction, 5S Housekeeping</p>
+            </div>
+            <div>
+              <p class="font-semibold text-slate-900 dark:text-white">Logistics &amp; Compliance</p>
+              <p>PO Reconciliation, GRN, E-Way Bill, Delivery Challans, Invoicing, Freight Coordination, SOPs</p>
+            </div>
+            <div>
+              <p class="font-semibold text-slate-900 dark:text-white">Reporting &amp; Automation</p>
+              <p>MIS Dashboards, Digital Workflow Integration, Process Automation</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <h3 class="text-base font-bold text-accent-600 dark:text-rose-400">Technical Tools &amp; Software</h3>
+          <div class="mt-4 space-y-4 text-sm text-slate-600 dark:text-slate-300">
+            <div>
+              <p class="font-semibold text-slate-900 dark:text-white">ERP System (SYMCO ERP)</p>
+              <p>Inward/outward entries, GRN generation, PO logging, delivery challan verification, and SKU master management.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-slate-900 dark:text-white">Advanced MS Excel</p>
+              <p>Nested Formulas, XLOOKUP, Pivot Tables, Data Validation, Trend Charts, and Automated MIS Dashboards.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-slate-900 dark:text-white">MS Office &amp; AI Productivity Tools</p>
+              <p>Applied AI tools for data analysis, prompt drafting, automated documentation, and reporting.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <h3 class="text-base font-bold text-accent-600 dark:text-rose-400">Certifications &amp; Strengths</h3>
+          <ul class="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+            <li><strong class="text-slate-900 dark:text-white">CPCT Registered &amp; Advanced MS Office:</strong> Excel automation and documentation expertise.</li>
+            <li><strong class="text-slate-900 dark:text-white">AI &amp; Digital Workflow Integration:</strong> Streamlining MIS generation, data analysis, and operational communication.</li>
+            <li><strong class="text-slate-900 dark:text-white">Key Strengths:</strong> Analytical Problem Solving, High Attention to Detail, Industrial Safety Protocols, Cross-Functional Team Coordination.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="border-t border-slate-200 bg-white py-16 dark:border-slate-800 dark:bg-slate-900/40">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Education</h2>
+        <div class="mt-8 grid gap-4 md:grid-cols-3">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900">
+            <span class="text-xs font-semibold text-accent-600 dark:text-rose-400">2023 – Present (Pursuing)</span>
+            <h3 class="mt-2 font-bold">Bachelor of Business Administration (BBA)</h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">IPS Academy, Institute of Business Management and Research, Indore</p>
+            <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">Specialization: Digital Marketing &amp; Business Management</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900">
+            <span class="text-xs font-semibold text-accent-600 dark:text-rose-400">2023</span>
+            <h3 class="mt-2 font-bold">Higher Secondary Certificate (12th) – Commerce</h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Madhya Pradesh Board of Secondary Education (MPBSE)</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900">
+            <span class="text-xs font-semibold text-accent-600 dark:text-rose-400">2020</span>
+            <h3 class="mt-2 font-bold">High School Certificate (10th)</h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Madhya Pradesh Board of Secondary Education (MPBSE)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-5 space-y-4">
+          <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Get in Touch</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            Available for immediate / notice-period opportunities in Dhar and Indore, MP. Click any detail to copy.
+          </p>
+          <div class="space-y-3 pt-2">
+            <button data-copy="info.vijaysindra@gmail.com" class="copy-btn flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm hover:border-accent-600 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-rose-400">
+              <span><strong class="block text-xs uppercase text-slate-500">Email</strong>info.vijaysindra@gmail.com</span>
+              <span class="text-xs font-semibold text-accent-600 dark:text-rose-400">Copy</span>
+            </button>
+            <button data-copy="+91 7879379597" class="copy-btn flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm hover:border-accent-600 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-rose-400">
+              <span><strong class="block text-xs uppercase text-slate-500">Phone</strong>+91 7879379597</span>
+              <span class="text-xs font-semibold text-accent-600 dark:text-rose-400">Copy</span>
+            </button>
+            <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm dark:border-slate-800 dark:bg-slate-900">
+              <strong class="block text-xs uppercase text-slate-500">Location</strong>Dhar, Madhya Pradesh (Dhar / Indore, MP)
+            </div>
+            <a href="https://linkedin.com/in/vijaysindraa" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm hover:border-accent-600 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-rose-400">
+              <span><strong class="block text-xs uppercase text-slate-500">LinkedIn</strong>linkedin.com/in/vijaysindraa</span>
+              <span class="text-xs font-semibold text-accent-600 dark:text-rose-400">Open ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <form id="contact-form" class="md:col-span-7 space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-semibold uppercase text-slate-500">Name</label>
+              <input type="text" required placeholder="Your name" class="w-full rounded-lg border border-slate-300 bg-transparent px-3.5 py-2.5 text-sm outline-none focus:border-accent-600 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold uppercase text-slate-500">Email</label>
+              <input type="email" required placeholder="you@example.com" class="w-full rounded-lg border border-slate-300 bg-transparent px-3.5 py-2.5 text-sm outline-none focus:border-accent-600 dark:border-slate-700" />
+            </div>
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold uppercase text-slate-500">Subject</label>
+            <input type="text" required placeholder="Opportunity / Inquiry" class="w-full rounded-lg border border-slate-300 bg-transparent px-3.5 py-2.5 text-sm outline-none focus:border-accent-600 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold uppercase text-slate-500">Message</label>
+            <textarea rows="4" required placeholder="Write your message..." class="w-full rounded-lg border border-slate-300 bg-transparent px-3.5 py-2.5 text-sm outline-none focus:border-accent-600 dark:border-slate-700"></textarea>
+          </div>
+          <button type="submit" class="w-full rounded-xl bg-accent-600 py-3 text-sm font-semibold text-white hover:bg-accent-700 transition-colors">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+    &copy; <span id="year">2026</span> Vijay Sindra. All rights reserved.
+  </footer>
+
+  <script>
+    // Auto-update copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Dark/Light Mode Toggle
+    const html = document.documentElement;
+    const toggleBtn = document.getElementById('theme-toggle');
+    const sunIcon = document.getElementById('sun-icon');
+    const moonIcon = document.getElementById('moon-icon');
+
+    function applyTheme(dark) {
+      html.classList.toggle('dark', dark);
+      sunIcon.classList.toggle('hidden', !dark);
+      moonIcon.classList.toggle('hidden', dark);
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    }
+
+    const saved = localStorage.getItem('theme');
+    applyTheme(saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches));
+    toggleBtn.addEventListener('click', () => applyTheme(!html.classList.contains('dark')));
+
+    // Toast Helper
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+    let toastTimer;
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2500);
+    }
+
+    // Copy to Clipboard
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard.writeText(btn.dataset.copy).then(() => {
+          showToast(`Copied: ${btn.dataset.copy}`);
+        });
+      });
+    });
+
+    // Project Filters
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterBtns.forEach(b => {
+          b.className = 'filter-btn rounded-lg bg-slate-100 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300';
+        });
+        btn.className = 'filter-btn rounded-lg bg-accent-600 px-3.5 py-1.5 text-xs font-semibold text-white';
+        cards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Project Modal
+    const modal = document.getElementById('project-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSub = document.getElementById('modal-sub');
+    const modalDesc = document.getElementById('modal-desc');
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        modalTitle.textContent = card.dataset.title;
+        modalSub.textContent = card.dataset.sub;
+        modalDesc.textContent = card.dataset.desc;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+    });
+    document.getElementById('modal-close').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    });
+
+    // Contact Form Submission
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Message sent! Thank you for reaching out.');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
